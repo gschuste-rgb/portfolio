@@ -1,6 +1,6 @@
-# Hi, I'm (your name) 👋
+# Hi, I'm Gabe 👋
 
-**(Your major) student · Future data analyst**
+**Business Analytics Student · Future Data Analyst**
 
 <!-- Mission 3: put your photo on the line below. -->
 (Your photo goes here.)
@@ -16,11 +16,11 @@
 
 | Skill | My level (1–5) |
 | --- | --- |
-| Excel | 3 |
-| Python | 1 |
-| Data visualization | 2 |
-| Machine learning | 1 |
-| Presenting to a team | 3 |
+| Excel | 5 |
+| Python | 3 |
+| Data visualization | 5 |
+| Machine learning | 3 |
+| Presenting to a team | 4 |
 
 ## My projects
 
