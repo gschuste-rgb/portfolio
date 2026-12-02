@@ -1,6 +1,6 @@
 # Hi, I'm Gabe 👋
 
-**Business Analytics Student · Future Data Analyst**
+**Buness Anatics Student · Future Data Analyst**
 
 <!-- Mission 3: put your photo on the line below. -->
 (Your photo goes here.)
