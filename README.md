@@ -4,7 +4,8 @@
 
 <!-- Mission 3: put your photo on the line below. -->
 (Your photo goes here.)
-<img width="467" height="350" alt="image" src="https://github.com/user-attachments/assets/a5301f77-4864-4126-9b84-86ba21721a81" />
+<img width="400" height="400" alt="1764547061053" src="https://github.com/user-attachments/assets/86bdb29e-62e4-4c59-a715-43aea8f71eae" />
+
 
 ## About me
 
