@@ -1,0 +1,892 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gabriel G. Schusteritsch | Business Analytics student at the University of Delaware.">
+    <title>Gabriel G. Schusteritsch | Portfolio</title>
+
+    <style>
+        :root {
+            --navy: #172d42;
+            --blue: #426b8a;
+            --light-blue: #eaf1f6;
+            --background: #f5f7fa;
+            --white: #ffffff;
+            --text: #283746;
+            --muted: #637383;
+            --border: #dce3eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        a:focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 5px;
+        }
+
+        /* Navigation */
+
+        nav {
+            background-color: var(--navy);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            color: var(--white);
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #dce6ef;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        /* Header */
+
+        header {
+            background: linear-gradient(130deg, #172d42, #31536f);
+            color: var(--white);
+        }
+
+        .hero {
+            max-width: 1100px;
+            margin: auto;
+            padding: 80px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .eyebrow {
+            color: #b9d1e4;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            line-height: 1.2;
+            letter-spacing: -1.5px;
+            margin-bottom: 18px;
+        }
+
+        .headline {
+            font-size: 19px;
+            color: #dce6ef;
+            margin-bottom: 28px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            background-color: var(--white);
+            color: var(--navy);
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        .hero-button:hover {
+            background-color: var(--light-blue);
+        }
+
+        .profile-photo {
+            width: 230px;
+            height: 270px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 5px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Main layout */
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 50px 30px;
+        }
+
+        section {
+            margin-bottom: 50px;
+            scroll-margin-top: 30px;
+        }
+
+        .section-heading {
+            font-size: 27px;
+            color: var(--navy);
+            letter-spacing: -0.5px;
+            margin-bottom: 24px;
+        }
+
+        .section-heading::after {
+            content: "";
+            display: block;
+            width: 45px;
+            height: 3px;
+            background-color: var(--blue);
+            margin-top: 10px;
+            border-radius: 3px;
+        }
+
+        .card {
+            background-color: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 28px;
+            box-shadow: 0 3px 12px rgba(23, 45, 66, 0.03);
+        }
+
+        /* About */
+
+        .about-card p {
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        /* Experience */
+
+        .experience-grid {
+            display: grid;
+            gap: 18px;
+        }
+
+        .experience-card {
+            border-left: 4px solid var(--blue);
+        }
+
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .company {
+            color: var(--navy);
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .job-title {
+            color: var(--blue);
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 3px;
+        }
+
+        .entry-details {
+            color: var(--muted);
+            font-size: 13px;
+            text-align: right;
+        }
+
+        .experience-card ul {
+            padding-left: 20px;
+            font-size: 15px;
+        }
+
+        .experience-card li {
+            padding-left: 3px;
+            margin-bottom: 7px;
+        }
+
+        .experience-card li:last-child {
+            margin-bottom: 0;
+        }
+
+        .experience-card li::marker {
+            color: var(--blue);
+        }
+
+        /* Education */
+
+        .education-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 20px;
+        }
+
+        .education-card h3 {
+            color: var(--navy);
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .education-card p {
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .education-date {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 12px;
+        }
+
+        .honor {
+            display: inline-block;
+            background-color: var(--light-blue);
+            color: var(--blue);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 5px;
+            margin-top: 12px;
+        }
+
+        /* Skills */
+
+        .skills-group + .skills-group {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid var(--border);
+        }
+
+        .skills-group h3 {
+            font-size: 16px;
+            color: var(--navy);
+            margin-bottom: 14px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background-color: var(--light-blue);
+            border: 1px solid #dce6ee;
+            color: #34536b;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Projects */
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            min-height: 200px;
+            transition: transform 0.2s, box-shadow 0.2s,
+                        border-color 0.2s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--blue);
+            box-shadow: 0 8px 24px rgba(23, 45, 66, 0.08);
+        }
+
+        .project-number {
+            color: var(--blue);
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+        }
+
+        .project-card h3 {
+            color: var(--navy);
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .project-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--blue);
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: auto;
+        }
+
+        .arrow {
+            font-size: 23px;
+        }
+
+        /* Contact */
+
+        .contact-card {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            transition: border-color 0.2s;
+        }
+
+        .contact-card:hover {
+            border-color: var(--blue);
+        }
+
+        .linkedin-icon {
+            width: 46px;
+            height: 46px;
+            background-color: var(--navy);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 7px;
+            font-size: 25px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .contact-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .contact-text h3 {
+            font-size: 17px;
+            color: var(--navy);
+        }
+
+        .contact-text p {
+            color: var(--muted);
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        /* Responsive design */
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                align-items: center;
+                padding: 18px 20px;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 12px 20px;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 45px 24px;
+                gap: 28px;
+            }
+
+            .profile-photo {
+                width: 180px;
+                height: 210px;
+            }
+
+            .headline {
+                font-size: 16px;
+            }
+
+            main {
+                padding: 35px 20px;
+            }
+
+            section {
+                margin-bottom: 35px;
+            }
+
+            .section-heading {
+                font-size: 24px;
+            }
+
+            .card {
+                padding: 22px;
+            }
+
+            .education-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .entry-header {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .entry-details {
+                text-align: left;
+            }
+
+            .project-card {
+                min-height: 170px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+        <nav aria-label="Main navigation">
+            <div class="nav-container">
+                <a href="#" class="logo" aria-label="Homepage">GS</a>
+
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="hero">
+            <div class="hero-text">
+                <p class="eyebrow">University of Delaware · Class of 2027</p>
+
+                <h1>Gabriel G. Schusteritsch</h1>
+
+                <p class="headline">
+                    Business Analytics Student | Aspiring Data Analyst
+                </p>
+
+                <a href="#projects" class="hero-button">
+                    View My Projects
+                </a>
+            </div>
+
+            <!--
+                OneDrive sharing links may not load directly as images.
+                If the photo does not appear, replace the src below
+                with a publicly accessible direct image URL.
+            -->
+
+            <img
+                class="profile-photo"
+                src="https://1drv.ms/i/c/157ff2182d3568a9/IQBzN4YPRHAwRbuHsDjLASa2ATBqxvn9s4FyjEm-YBQTobU?e=sIVbjn"
+                alt="Gabriel G. Schusteritsch"
+            >
+        </div>
+    </header>
+
+    <main>
+
+        <!-- About Me -->
+
+        <section id="about">
+            <h2 class="section-heading">About Me</h2>
+
+            <div class="card about-card">
+                <p>
+                    I am a Business Analytics student at the University of
+                    Delaware's Lerner College of Business &amp; Economics,
+                    with an expected graduation date of May 2027.
+                    My experience includes residential construction management,
+                    production planning, and coordination in fast-paced
+                    operational environments. I am interested in pursuing a
+                    career in data analytics, applying my skills in Excel,
+                    Tableau, Python, and R alongside my experience in
+                    business operations.
+                </p>
+            </div>
+        </section>
+
+        <!-- Experience -->
+
+        <section id="experience">
+            <h2 class="section-heading">Experience</h2>
+
+            <div class="experience-grid">
+
+                <article class="card experience-card">
+                    <div class="entry-header">
+                        <div>
+                            <h3 class="company">Ryan Homes</h3>
+                            <p class="job-title">Production Intern</p>
+                        </div>
+
+                        <div class="entry-details">
+                            <p>Kennett Square, PA</p>
+                            <p>June 2025 – August 2025</p>
+                        </div>
+                    </div>
+
+                    <ul>
+                        <li>
+                            Assisted in managing daily residential construction
+                            operations at Rosedale Walk.
+                        </li>
+                        <li>
+                            Coordinated subcontractor schedules and material
+                            deliveries to support construction timelines and
+                            efficient workflows.
+                        </li>
+                        <li>
+                            Collaborated with project managers, trade partners,
+                            and utility providers throughout construction.
+                        </li>
+                        <li>
+                            Reviewed homebuyer selections and construction
+                            specifications to ensure alignment with customer
+                            expectations.
+                        </li>
+                        <li>
+                            Participated in final home walkthroughs, identifying
+                            outstanding construction items and supporting quality
+                            control prior to settlement.
+                        </li>
+                        <li>
+                            Developed an understanding of production forecasting,
+                            construction scheduling, home sales, and mortgage
+                            financing.
+                        </li>
+                    </ul>
+                </article>
+
+                <article class="card experience-card">
+                    <div class="entry-header">
+                        <div>
+                            <h3 class="company">Capers and Lemons</h3>
+                            <p class="job-title">Food Runner / Expo</p>
+                        </div>
+
+                        <div class="entry-details">
+                            <p>Wilmington, DE</p>
+                            <p>January 2025 – Present</p>
+                        </div>
+                    </div>
+
+                    <ul>
+                        <li>
+                            Deliver food and beverages accurately and efficiently
+                            to support a positive customer experience.
+                        </li>
+                        <li>
+                            Coordinate with servers, kitchen staff, and management
+                            in a fast-paced operational environment.
+                        </li>
+                        <li>
+                            Identify and resolve service issues to maintain
+                            quality standards and customer satisfaction.
+                        </li>
+                        <li>
+                            Maintain inventory levels and organize kitchen
+                            and service areas.
+                        </li>
+                        <li>
+                            Support back-of-house operations to ensure efficient
+                            workflows from production to delivery.
+                        </li>
+                    </ul>
+                </article>
+
+                <article class="card experience-card">
+                    <div class="entry-header">
+                        <div>
+                            <h3 class="company">Deerfield Country Club</h3>
+                            <p class="job-title">Banquet Server</p>
+                        </div>
+
+                        <div class="entry-details">
+                            <p>Newark, DE</p>
+                            <p>February 2023 – October 2023</p>
+                        </div>
+                    </div>
+
+                    <ul>
+                        <li>
+                            Assisted in the setup, coordination, and execution
+                            of weddings, social events, and corporate outings.
+                        </li>
+                        <li>
+                            Collaborated with event managers and staff to meet
+                            timelines and client expectations.
+                        </li>
+                        <li>
+                            Adapted to changing schedules, layouts, and client
+                            requests while maintaining service quality.
+                        </li>
+                        <li>
+                            Delivered professional customer service in
+                            high-volume, deadline-driven settings.
+                        </li>
+                    </ul>
+                </article>
+
+                <article class="card experience-card">
+                    <div class="entry-header">
+                        <div>
+                            <h3 class="company">YMCA of Delaware</h3>
+                            <p class="job-title">
+                                Lifeguard / Aquatic Specialist
+                            </p>
+                        </div>
+
+                        <div class="entry-details">
+                            <p>Wilmington, DE</p>
+                            <p>May 2022 – January 2025</p>
+                        </div>
+                    </div>
+
+                    <ul>
+                        <li>
+                            Monitored facility operations and enforced aquatic
+                            safety procedures.
+                        </li>
+                        <li>
+                            Inspected equipment and facilities to ensure
+                            compliance with safety standards.
+                        </li>
+                        <li>
+                            Responded to emergencies and provided first aid
+                            when required.
+                        </li>
+                        <li>
+                            Assisted with swimming lessons and exercise classes.
+                        </li>
+                    </ul>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Education -->
+
+        <section id="education">
+            <h2 class="section-heading">Education</h2>
+
+            <div class="education-grid">
+
+                <article class="card education-card">
+                    <h3>University of Delaware</h3>
+
+                    <p>Newark, DE</p>
+
+                    <p>
+                        <strong>Bachelor of Science, Business Analytics</strong>
+                    </p>
+
+                    <p>Lerner College of Business &amp; Economics</p>
+
+                    <p class="education-date">
+                        Expected Graduation: May 2027
+                    </p>
+
+                    <span class="honor">Dean's List · Fall 2023</span>
+                </article>
+
+                <article class="card education-card">
+                    <h3>St. Mark's High School</h3>
+
+                    <p>Wilmington, DE</p>
+
+                    <p class="education-date">
+                        August 2019 – June 2023
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Skills -->
+
+        <section id="skills">
+            <h2 class="section-heading">Skills</h2>
+
+            <div class="card">
+
+                <div class="skills-group">
+                    <h3>Technical &amp; Analytical Skills</h3>
+
+                    <div class="skill-tags">
+                        <span class="tag">Microsoft Excel</span>
+                        <span class="tag">Tableau</span>
+                        <span class="tag">Python (Beginner)</span>
+                        <span class="tag">R (Beginner)</span>
+                        <span class="tag">GitHub</span>
+                        <span class="tag">Data Organization</span>
+                        <span class="tag">Basic Data Analysis</span>
+                        <span class="tag">Microsoft Word</span>
+                        <span class="tag">Microsoft PowerPoint</span>
+                        <span class="tag">Microsoft Outlook</span>
+                    </div>
+                </div>
+
+                <div class="skills-group">
+                    <h3>Project Management &amp; Operations</h3>
+
+                    <div class="skill-tags">
+                        <span class="tag">Project Management</span>
+                        <span class="tag">Construction Scheduling</span>
+                        <span class="tag">Production Planning</span>
+                        <span class="tag">Forecasting</span>
+                        <span class="tag">Quality Control</span>
+                        <span class="tag">Residential Construction Inspections</span>
+                        <span class="tag">Subcontractor Coordination</span>
+                        <span class="tag">Subcontractor Communication</span>
+                    </div>
+                </div>
+
+                <div class="skills-group">
+                    <h3>Professional Skills</h3>
+
+                    <div class="skill-tags">
+                        <span class="tag">Time Management</span>
+                        <span class="tag">Task Prioritization</span>
+                        <span class="tag">Cross-Functional Collaboration</span>
+                        <span class="tag">Conversational Spanish</span>
+                    </div>
+                </div>
+
+                <div class="skills-group">
+                    <h3>Certifications</h3>
+
+                    <div class="skill-tags">
+                        <span class="tag">
+                            ABC Responsible Beverage Service Certified
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- My Projects -->
+        <!-- Project descriptions are omitted because none are provided
+             in the résumé. -->
+
+        <section id="projects">
+            <h2 class="section-heading">My Projects</h2>
+
+            <div class="projects-grid">
+
+                <a href="projects/project-1.html"
+                   class="card project-card">
+
+                    <span class="project-number">PROJECT 01</span>
+
+                    <h3>My first project</h3>
+
+                    <span class="project-link">
+                        View Project
+                        <span class="arrow" aria-hidden="true">&rarr;</span>
+                    </span>
+                </a>
+
+                <a href="projects/project-2.html"
+                   class="card project-card">
+
+                    <span class="project-number">PROJECT 02</span>
+
+                    <h3>My second project</h3>
+
+                    <span class="project-link">
+                        View Project
+                        <span class="arrow" aria-hidden="true">&rarr;</span>
+                    </span>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- Contact -->
+
+        <section id="contact">
+            <h2 class="section-heading">Contact</h2>
+
+            <a href="https://www.linkedin.com/in/gabriel-schusteritsch"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="card contact-card">
+
+                <span class="linkedin-icon" aria-hidden="true">in</span>
+
+                <div class="contact-text">
+                    <h3>Connect on LinkedIn</h3>
+
+                    <p>
+                        linkedin.com/in/gabriel-schusteritsch
+                    </p>
+                </div>
+
+                <span class="arrow" aria-hidden="true">&nearr;</span>
+            </a>
+        </section>
+
+    </main>
+
+</body>
+</html>
