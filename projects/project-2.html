@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Comparing a random forest with a single decision tree to predict customer churn.">
+    <title>Can a Team of Trees Beat One Tree?</title>
+
+    <style>
+        :root {
+            --navy: #172d42;
+            --blue: #426b8a;
+            --light-blue: #eaf1f6;
+            --background: #f5f7fa;
+            --white: #ffffff;
+            --text: #283746;
+            --muted: #637383;
+            --border: #dce3eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        a:focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 5px;
+        }
+
+        /* Navigation */
+
+        nav {
+            background-color: var(--navy);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px 30px;
+            display: flex;
+            align-items: center;
+        }
+
+        .back-link {
+            color: #dce6ef;
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--white);
+        }
+
+        /* Header */
+
+        header {
+            background: linear-gradient(130deg, #172d42, #31536f);
+            color: var(--white);
+        }
+
+        .hero {
+            max-width: 1100px;
+            margin: auto;
+            padding: 80px 30px;
+        }
+
+        .eyebrow {
+            color: #b9d1e4;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            line-height: 1.2;
+            letter-spacing: -1.5px;
+            margin-bottom: 18px;
+        }
+
+        .headline {
+            font-size: 19px;
+            color: #dce6ef;
+        }
+
+        /* Main layout */
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 50px 30px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        /* Cards */
+
+        .card {
+            background-color: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 28px;
+            box-shadow: 0 3px 12px rgba(23, 45, 66, 0.03);
+        }
+
+        .card h2 {
+            font-size: 23px;
+            color: var(--navy);
+            letter-spacing: -0.5px;
+            margin-bottom: 20px;
+        }
+
+        .card h2::after {
+            content: "";
+            display: block;
+            width: 45px;
+            height: 3px;
+            background-color: var(--blue);
+            margin-top: 10px;
+            border-radius: 3px;
+        }
+
+        .card p {
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .finding-card {
+            border-left: 4px solid var(--blue);
+        }
+
+        /* Tools */
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background-color: var(--light-blue);
+            border: 1px solid #dce6ee;
+            color: #34536b;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            overflow-wrap: anywhere;
+        }
+
+        /* Responsive design */
+
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 18px 20px;
+            }
+
+            .hero {
+                text-align: center;
+                padding: 45px 24px;
+            }
+
+            .headline {
+                font-size: 16px;
+            }
+
+            main {
+                padding: 35px 20px;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 22px;
+            }
+
+            .card h2 {
+                font-size: 21px;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+        <nav aria-label="Portfolio navigation">
+            <div class="nav-container">
+                <a href="../index.html" class="back-link">
+                    &larr; Back to my portfolio
+                </a>
+            </div>
+        </nav>
+
+        <div class="hero">
+            <p class="eyebrow">Customer Churn Prediction</p>
+
+            <h1>Can a Team of Trees Beat One Tree?</h1>
+
+            <p class="headline">
+                Comparing Random Forests and Decision Trees
+            </p>
+        </div>
+    </header>
+
+    <main>
+
+        <div class="project-grid">
+
+            <!-- Business Question -->
+
+            <section class="card">
+                <h2>The Business Question</h2>
+
+                <p>
+                    Can we predict customer churn more accurately
+                    than with a single decision tree?
+                </p>
+            </section>
+
+            <!-- What I Did -->
+
+            <section class="card">
+                <h2>What I Did</h2>
+
+                <p>
+                    I trained a random forest: hundreds of decision
+                    trees that each vote, and the majority wins.
+                </p>
+            </section>
+
+            <!-- What I Found -->
+
+            <section class="card finding-card full-width">
+                <h2>What I Found</h2>
+
+                <p>
+                    The forest was <strong>more accurate on new customers
+                    than one tree</strong>, because the trees' mistakes
+                    cancel out.
+                </p>
+            </section>
+
+            <!-- Why It Matters -->
+
+            <section class="card full-width">
+                <h2>Why It Matters</h2>
+
+                <p>
+                    Better predictions mean the company calls the
+                    right customers and wastes less money.
+                </p>
+            </section>
+
+            <!-- Tools -->
+
+            <section class="card full-width">
+                <h2>Tools</h2>
+
+                <div class="skill-tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">scikit-learn</span>
+                    <span class="tag">RandomForestClassifier</span>
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
