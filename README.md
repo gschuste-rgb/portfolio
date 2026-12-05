@@ -24,4 +24,5 @@ I am a Business Analytics student interested in data analytics and business oper
 - [My first project](projects/project-1.html)
 - [My second project](projects/project-2.html)
 - [My machine learning project](projects/ml-project.md)
+- [Customer Churn: K-Means and Decision Trees](projects/project-3.html)
 
